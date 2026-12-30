@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `--quiet` / `-q` omits the human summary. Findings, exit codes, JSON, SARIF and GitHub output are unchanged.
+
 ### Changed
 
 - Expanded the README comparison of Hadolint, Docker Scout, compose-lint, DCLint, KICS and Semgrep, and documented a clone-and-lint quickstart against the test fixtures.

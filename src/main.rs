@@ -23,6 +23,9 @@ struct Cli {
     /// Output format.
     #[arg(short, long, value_enum, default_value = "human")]
     format: Format,
+    /// Omit the summary line in human output, keeping all findings.
+    #[arg(short, long)]
+    quiet: bool,
     /// Config file (default: .composeguard.yaml if present).
     #[arg(short, long)]
     config: Option<PathBuf>,
@@ -103,6 +106,7 @@ fn main() -> ExitCode {
     }
 
     let text = match cli.format {
+        Format::Human if cli.quiet => output::human_findings(&reports),
         Format::Human => output::human(&reports),
         Format::Json => output::json(&reports),
         Format::Sarif => output::sarif(&reports),

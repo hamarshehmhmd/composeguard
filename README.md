@@ -45,6 +45,7 @@ cargo install --git https://github.com/hamarshehmhmd/composeguard
 composeguard                          # lints compose.yaml / docker-compose.yml in the current dir
 composeguard stack.yml other.yml      # specific files
 composeguard -f sarif > results.sarif # SARIF for code scanning
+composeguard --quiet                  # -q: only finding lines in human output
 composeguard --fail-on error          # only fail on errors
 composeguard --ignore CG011           # disable a rule
 composeguard --list-rules

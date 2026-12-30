@@ -4,12 +4,11 @@ use crate::rules::RULES;
 use crate::{FileReport, Severity};
 use serde_json::json;
 
-pub fn human(reports: &[FileReport]) -> String {
+/// Human-readable finding lines without a summary.
+pub fn human_findings(reports: &[FileReport]) -> String {
     let mut out = String::new();
-    let mut total = 0;
     for r in reports {
         for f in &r.findings {
-            total += 1;
             out.push_str(&format!(
                 "{}:{}  {:<7}  {}  {}\n",
                 r.path,
@@ -20,6 +19,12 @@ pub fn human(reports: &[FileReport]) -> String {
             ));
         }
     }
+    out
+}
+
+pub fn human(reports: &[FileReport]) -> String {
+    let mut out = human_findings(reports);
+    let total: usize = reports.iter().map(|r| r.findings.len()).sum();
     let count = |s: Severity| {
         reports
             .iter()
